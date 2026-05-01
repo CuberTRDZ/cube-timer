@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CubeTimer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cube-bg" aria-hidden="true">
+      <div class="puzzle-bg puzzle-3x3"><div class="puzzle-shell"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="puzzle-bg puzzle-2x2"><div class="puzzle-shell"><span></span><span></span><span></span><span></span></div></div>
+      <div class="puzzle-bg puzzle-mega"><div class="puzzle-shell"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="puzzle-bg puzzle-twist"><div class="puzzle-shell"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <div class="champion-burst" id="championBurst" aria-hidden="true"></div>
+    <div class="record-burst" id="recordBurst" aria-hidden="true">YOU BROKE YOUR RECORD KEEP GOING</div>
+
+    <section class="auth-gate active" id="authGate">
+      <div class="auth-card">
+        <div class="brand auth-brand">
+          <div class="brand-cube" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <h1>CUBE<span>TIMER</span></h1>
+            <p>Create your timer account.</p>
+          </div>
+        </div>
+        <p class="auth-note" id="authNote">Choose a username and password. If the username already exists, enter its password to open it.</p>
+        <div class="local-auth-fields">
+          <label>
+            <span>Username</span>
+            <input id="authUsername" type="text" autocomplete="username" maxlength="24" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="authPassword" type="password" autocomplete="current-password" maxlength="64" />
+          </label>
+        </div>
+        <div class="auth-actions">
+          <button id="accountDone" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-cube" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <h1>CUBE<span>TIMER</span></h1>
+            <p>Focus. Solve. Improve.</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="App sections">
+          <a class="active" href="#timerPanel">Timer</a>
+          <a href="#historySection">Sessions</a>
+          <a href="#statsPanel">Stats</a>
+          <a href="#scrambleCard">Scrambles</a>
+          <a href="#profilesCard">Profiles</a>
+          <a href="#leaderboardPanel">Leaderboard</a>
+        </nav>
+
+        <section class="profile-card" id="profilesCard">
+          <span>Active profile</span>
+          <strong id="mobileProfileName">Main cuber</strong>
+          <div class="profile-controls">
+            <select id="profileSelect"></select>
+            <input id="profileName" type="text" maxlength="18" placeholder="New profile" />
+            <button id="addProfile" type="button">Add</button>
+            <button id="deleteProfile" type="button">Delete</button>
+            <button id="signOutButton" type="button">Sign out</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="dashboard">
+        <section class="scramble-card panel" id="scrambleCard">
+          <div>
+            <p class="eyebrow">3x3x3 • Random Scramble</p>
+            <p class="scramble" id="scrambleText"></p>
+          </div>
+          <button class="icon-action" id="newScramble" type="button" aria-label="New scramble">↻</button>
+        </section>
+
+        <section class="timer-panel panel" id="timerPanel">
+          <div class="timer-topline">
+            <div>
+              <p class="eyebrow" id="activeProfileLabel">Main cuber profile</p>
+              <h2>Ready to solve</h2>
+            </div>
+            <div class="best-pill">
+              <span>Best</span>
+              <strong id="bestTime">--</strong>
+            </div>
+          </div>
+
+          <button class="timer-face" id="timerFace" type="button">
+            <span id="timerDisplay">0.00</span>
+            <small id="timerHint">Press Space for 15s inspection. Double tap Space to start. Space stops the timer.</small>
+          </button>
+
+          <div class="timer-actions">
+            <button class="square-button" id="mobileNewScramble" type="button" aria-label="New scramble">↻</button>
+            <button class="start-button" type="button" id="startButton">INSPECT <span>Space</span></button>
+            <button class="square-button" id="mobileJumpTimes" type="button" aria-label="Recent solves">⚑</button>
+          </div>
+
+          <div class="message-line" id="messageLine" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="right-rail">
+          <section class="panel stat-summary" id="statsPanel">
+            <div class="panel-title">
+              <h2>Statistics</h2>
+              <span>3x3x3</span>
+            </div>
+            <div class="quick-stats">
+              <article><span>Ao5</span><strong id="quickAo5">--</strong></article>
+              <article><span>Ao15</span><strong id="quickAo15">--</strong></article>
+              <article><span>Ao50</span><strong id="quickAo50">--</strong></article>
+              <article><span>Ao100</span><strong id="quickAo100">--</strong></article>
+            </div>
+            <div class="mini-stats">
+              <article><span>Best</span><strong id="miniBest">--</strong></article>
+              <article><span>Worst</span><strong id="miniWorst">--</strong></article>
+              <article><span>Solves</span><strong id="solveCount">0</strong></article>
+              <article><span>Mean</span><strong id="miniMean">--</strong></article>
+            </div>
+          </section>
+
+          <section class="panel trend-panel">
+            <div class="panel-title">
+              <h2>Time Trend</h2>
+              <span>Latest</span>
+            </div>
+            <div class="trend-chart" id="trendChart"></div>
+          </section>
+
+          <section class="panel distribution-panel">
+            <div class="panel-title">
+              <h2>Solve Distribution</h2>
+              <span>Times</span>
+            </div>
+            <div class="bars" id="distributionBars"></div>
+          </section>
+        </aside>
+
+        <section class="panel history-section" id="historySection">
+          <div class="panel-title">
+            <h2>Recent Solves</h2>
+            <button id="clearAll" type="button">Reset</button>
+          </div>
+          <div class="times-list" id="timesList"></div>
+        </section>
+
+        <section class="panel session-panel">
+          <div class="panel-title">
+            <h2>Current Session</h2>
+            <span id="sessionProfile">Main cuber</span>
+          </div>
+          <div class="session-grid">
+            <article><span>Solves</span><strong id="sessionSolves">0</strong></article>
+            <article><span>Mean</span><strong id="sessionMean">--</strong></article>
+            <article><span>Session Ao5</span><strong id="sessionAo5">--</strong></article>
+            <article><span>Session Ao15</span><strong id="sessionAo15">--</strong></article>
+          </div>
+        </section>
+
+        <section class="panel average-panel">
+          <div class="panel-title">
+            <h2>Averages</h2>
+            <span>First + current</span>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </section>
+
+        <section class="panel leaderboard-panel" id="leaderboardPanel">
+          <div class="panel-title">
+            <h2>Leaderboard</h2>
+            <span>Best record per account</span>
+          </div>
+          <div class="leaderboard-list" id="leaderboardList"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="deleteDialog">
+      <form method="dialog">
+        <h2>Remove this time?</h2>
+        <p id="deleteTimeText"></p>
+        <div class="dialog-actions">
+          <button value="no" type="submit">No</button>
+          <button class="danger" value="yes" type="submit">Yes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
